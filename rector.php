@@ -5,7 +5,6 @@ declare(strict_types=1);
 use Rector\Config\RectorConfig;
 use Rector\Doctrine\Set\DoctrineSetList;
 use Rector\PHPUnit\Set\PHPUnitSetList;
-use Rector\Set\ValueObject\LevelSetList;
 use Rector\Set\ValueObject\SetList;
 
 /**
@@ -29,11 +28,10 @@ return static function (RectorConfig $rectorConfig): void {
         // SetList::EARLY_RETURN,
         // SetList::INSTANCEOF,
         // SetList::NAMING,
-        SetList::PHP_85,
+        SetList::PHP_VERSION_BASED_SET,
         // SetList::PRIVATIZATION,
         // SetList::STRICT_BOOLEANS,
         // SetList::TYPE_DECLARATION,
-        LevelSetList::UP_TO_PHP_85,
     ]);
 
     $rectorConfig->configure()->withComposerBased(symfony: true);
@@ -47,7 +45,7 @@ return static function (RectorConfig $rectorConfig): void {
     // phpunit rules
     $rectorConfig->sets([
         //PHPUnitSetList::ANNOTATIONS_TO_ATTRIBUTES,
-        PHPUnitSetList::PHPUNIT_100,
+        PHPUnitSetList::COMPOSER_BASED,
         PHPUnitSetList::PHPUNIT_CODE_QUALITY,
     ]);
 
