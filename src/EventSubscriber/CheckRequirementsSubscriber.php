@@ -16,6 +16,7 @@ namespace App\EventSubscriber;
 use Doctrine\DBAL\Exception\DriverException;
 use Doctrine\DBAL\Platforms\SQLitePlatform;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\ConsoleEvents;
 use Symfony\Component\Console\Event\ConsoleErrorEvent;
 use Symfony\Component\Console\Style\SymfonyStyle;
@@ -63,7 +64,7 @@ final readonly class CheckRequirementsSubscriber implements EventSubscriberInter
     {
         $commandNames = ['doctrine:fixtures:load', 'doctrine:database:create', 'doctrine:schema:create', 'doctrine:database:drop'];
         // Only booleans are allowed in &&, Symfony\Component\Console\Command\Command|null given on the left side.
-        if ($event->getCommand() && \in_array($event->getCommand()->getName(), $commandNames, true) && ($this->isSQLitePlatform() && !\extension_loaded('sqlite3'))) {
+        if ($event->getCommand() instanceof Command && \in_array($event->getCommand()->getName(), $commandNames, true) && ($this->isSQLitePlatform() && !\extension_loaded('sqlite3'))) {
             $io = new SymfonyStyle($event->getInput(), $event->getOutput());
             $io->error('This command requires to have the "sqlite3" PHP extension enabled because, by default, the Symfony Demo application uses SQLite to store its information.');
         }
